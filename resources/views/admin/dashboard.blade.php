@@ -5,7 +5,7 @@
         </h2>
     </x-slot>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
         <div class="card">
             <h3 class="text-lg font-semibold text-gray-400">Total Users</h3>
             <p class="text-3xl font-bold text-white">{{ $totalUsers }}</p>
@@ -17,6 +17,10 @@
         <div class="card">
             <h3 class="text-lg font-semibold text-gray-400">Total Tickets</h3>
             <p class="text-3xl font-bold text-white">{{ $totalTickets }}</p>
+        </div>
+        <div class="card border-l-4 border-red-500">
+            <h3 class="text-lg font-semibold text-gray-400">SLA Breached</h3>
+            <p class="text-3xl font-bold text-red-500">{{ $slaBreachedTickets }}</p>
         </div>
     </div>
 

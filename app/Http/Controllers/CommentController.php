@@ -30,15 +30,20 @@ class CommentController extends Controller
             'user_id' => Auth::id(),
             'message' => $request->message,
             'attachments' => $attachments,
+            'is_internal' => $request->has('is_internal'),
         ]);
 
         // Notify Creator and Assignee (if not the commenter)
+        // Only notify if it's NOT an internal note, OR if the recipient is staff/admin
         $recipients = collect([$ticket->creator, $ticket->assignee])
             ->filter()
             ->unique('id')
             ->reject(fn($user) => $user->id === Auth::id());
 
         foreach ($recipients as $recipient) {
+            if ($comment->is_internal && !$recipient->isStaff() && !$recipient->isAdmin()) {
+                continue;
+            }
             $recipient->notify(new NewCommentPosted($ticket, Auth::user()));
         }
 

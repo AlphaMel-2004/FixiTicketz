@@ -18,10 +18,22 @@ class Ticket extends Model
         'created_by',
         'assigned_to',
         'attachments',
+        'sla_response_due_at',
+        'sla_resolution_due_at',
+        'resolved_at',
+        'is_overdue',
+        'is_escalated',
+        'scheduled_at',
     ];
 
     protected $casts = [
         'attachments' => 'array',
+        'sla_response_due_at' => 'datetime',
+        'sla_resolution_due_at' => 'datetime',
+        'resolved_at' => 'datetime',
+        'scheduled_at' => 'datetime',
+        'is_overdue' => 'boolean',
+        'is_escalated' => 'boolean',
     ];
 
     public function creator()
@@ -42,5 +54,15 @@ class Ticket extends Model
     public function comments()
     {
         return $this->hasMany(Comment::class);
+    }
+
+    public function auditLogs()
+    {
+        return $this->hasMany(TicketAuditLog::class);
+    }
+
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, 'ticket_tags');
     }
 }

@@ -57,6 +57,10 @@ class DashboardController extends Controller
         $inProgressTickets = Ticket::where('status', 'In Progress')->count();
         $resolvedTickets = Ticket::where('status', 'Resolved')->count();
         $closedTickets = Ticket::where('status', 'Closed')->count();
+        
+        $slaBreachedTickets = Ticket::where('sla_resolution_due_at', '<', now())
+                                    ->whereNotIn('status', ['Resolved', 'Closed'])
+                                    ->count();
 
         $recentTickets = Ticket::latest()->take(5)->get();
         $totalUsers = User::count();
@@ -67,6 +71,6 @@ class DashboardController extends Controller
             'data' => [$pendingTickets, $inProgressTickets, $resolvedTickets, $closedTickets]
         ];
 
-        return view('admin.dashboard', compact('totalTickets', 'pendingTickets', 'inProgressTickets', 'resolvedTickets', 'recentTickets', 'chartData', 'totalUsers', 'totalCategories'));
+        return view('admin.dashboard', compact('totalTickets', 'pendingTickets', 'inProgressTickets', 'resolvedTickets', 'recentTickets', 'chartData', 'totalUsers', 'totalCategories', 'slaBreachedTickets'));
     }
 }

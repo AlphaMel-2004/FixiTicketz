@@ -18,6 +18,15 @@
     @apply bg-gray-900 border border-gray-800 rounded-lg p-6 shadow-lg;
 }
 
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .input-field {
     @apply bg-gray-800 border-gray-700 text-white rounded-md shadow-sm focus:border-blue-500 focus:ring-blue-500 w-full;
 }

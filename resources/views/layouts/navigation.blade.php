@@ -15,6 +15,17 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('tickets.index')" :active="request()->routeIs('tickets.*')">
+                        {{ __('Tickets') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('knowledge-base.index')" :active="request()->routeIs('knowledge-base.*')">
+                        {{ __('Knowledge Base') }}
+                    </x-nav-link>
+                    @if(Auth::user()->isAdmin())
+                        <x-nav-link :href="route('admin.ticket-templates.index')" :active="request()->routeIs('admin.ticket-templates.*')">
+                            {{ __('Templates') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 

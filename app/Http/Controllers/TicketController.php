@@ -107,7 +107,13 @@ class TicketController extends Controller
     public function show(Ticket $ticket)
     {
         $this->authorizeView($ticket);
-        $ticket->load(['comments.user', 'creator', 'assignee', 'category']);
+        $ticket->load(['comments' => function($query) {
+            if (!Auth::user()->isStaff() && !Auth::user()->isAdmin()) {
+                $query->where('is_internal', false);
+            }
+            $query->with('user');
+        }, 'creator', 'assignee', 'category', 'auditLogs.user']);
+        
         $staffUsers = User::whereIn('role', ['admin', 'staff'])->get();
 
         return view('tickets.show', compact('ticket', 'staffUsers'));
